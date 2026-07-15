@@ -90,13 +90,23 @@ public class Health : MonoBehaviourPun
 
     private IEnumerator DeathRoutine()
     {
-        
+        // Wait for the death animation to finish
         yield return new WaitForSeconds(1.5f);
 
-        
         if (photonView.IsMine)
         {
+            // 1. Destroy the dead body
             PhotonNetwork.Destroy(gameObject);
+
+            // 2. Open the UI to ask the player what they want to do!
+            if (TeamVoteManager.Instance != null)
+            {
+                TeamVoteManager.Instance.ShowDeathOptions();
+            }
+            else
+            {
+                Debug.LogError("TeamVoteManager is missing from the scene!");
+            }
         }
     }
 }

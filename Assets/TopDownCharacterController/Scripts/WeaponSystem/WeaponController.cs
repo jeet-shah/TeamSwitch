@@ -108,7 +108,7 @@ public class WeaponController : MonoBehaviour
 
     public bool CanShoot()
     {
-        return !_isShootingCoroutineRunning && Weapon != null && Weapon.CanShoot() && currentState == PlayerState.InLobby;
+        return !_isShootingCoroutineRunning && Weapon != null && Weapon.CanShoot() && currentState == PlayerState.Playing;
     }
 
     private void UpdateCooldown()
@@ -131,9 +131,19 @@ public class WeaponController : MonoBehaviour
 
         int shotsPerTrigger = Mathf.Min(Weapon.Stats.ShotsPerTrigger, Weapon.CurrentAmmo);
 
+        // --- ALUF FIRE RATE DEBUFF ---
+        float fireRateModifier = 1f;
+        if (_view != null && _view.Owner != null && _view.Owner.CustomProperties.ContainsKey("Team"))
+        {
+            int team = (int)_view.Owner.CustomProperties["Team"];
+            if (team == 3) // Team 3 is Aluf
+            {
+                fireRateModifier = 0.5f; // Cuts fire rate in half
+            }
+        }
+
         for (int spray = 0; spray < shotsPerTrigger; spray++)
         {
-            Weapon.FireCooldown = 1f / Weapon.Stats.FireRate;
             _lastShotTime = Time.time;
             _recoil = Mathf.Min(_recoil + Weapon.Stats.RecoilIncreasePerShot, Weapon.Stats.MaxRecoil);
 
@@ -151,8 +161,9 @@ public class WeaponController : MonoBehaviour
             if (_audioSource != null && Weapon.Stats.ShootSound != null)
                 _audioSource.PlayOneShot(Weapon.Stats.ShootSound);
 
+            // Safer approach: directly modify the wait duration here
             if (spray < Weapon.Stats.ShotsPerTrigger - 1)
-                yield return new WaitForSeconds(1f / Weapon.Stats.FireRate);
+                yield return new WaitForSeconds(1f / (Weapon.Stats.FireRate * fireRateModifier));
 
             Weapon.CurrentAmmo--;
             _weaponHUD?.SetWeaponAmmo(Weapon.CurrentAmmo, Weapon.Stats.MagazineSize);

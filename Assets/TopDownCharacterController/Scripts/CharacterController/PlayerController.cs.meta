@@ -3,7 +3,12 @@ guid: 75526c3c567f07e4d8bdbcc1e47690ef
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - CharacterStats: {instanceID: 0}
+  - _rigidbody2D: {instanceID: 0}
+  - _bodyCollider: {instanceID: 0}
+  - _bodyRoot: {instanceID: 0}
+  - _animator: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

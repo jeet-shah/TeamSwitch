@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 using Photon.Pun;
 using Photon.Voice.PUN;
 using Photon.Voice.Unity;
-using Photon.Realtime; 
+using Photon.Realtime;
 
 public class VoiceChatManager : MonoBehaviourPun
 {

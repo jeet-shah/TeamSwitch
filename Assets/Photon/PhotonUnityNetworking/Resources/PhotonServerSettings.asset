@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: PhotonServerSettings
   m_EditorClassIdentifier: 
   AppSettings:
-    AppIdRealtime: c0b8d1d8-fea2-4d60-ae1e-52aeb520b482
+    AppIdRealtime: 5bc7160e-ace9-4ed8-856d-2510f1a314d3
     AppIdFusion: 
     AppIdChat: 
-    AppIdVoice: 1a0f13db-ba88-47a8-af9b-9ab095d3c240
+    AppIdVoice: a0f13db-ba88-47a8-af9b-9ab095d3c240
     AppVersion: 
     UseNameServer: 1
     FixedRegion: 
@@ -28,7 +28,7 @@ MonoBehaviour:
     AuthMode: 0
     EnableLobbyStatistics: 0
     NetworkLogging: 1
-  DevRegion: in
+  DevRegion: asia
   PunLogging: 0
   EnableSupportLogger: 0
   RunInBackground: 1
@@ -47,6 +47,10 @@ MonoBehaviour:
   - RPC_GetTiedUp
   - RPC_SetCarryState
   - RPC_TakeDamage
+  - RPC_ReceiveVote
+  - RPC_ShowVoteScreen
+  - RPC_HideVoteScreen
+  - RPC_UpdateTimerUI
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 1
